@@ -1,6 +1,6 @@
 ---
 name: assessment-submission-coach
-description: Inspect one or more Codex project folders, identify and verify which Agentic AI Foundations learning outcomes (LO1-LO6) their artifacts support, search related folders for missing LO evidence, diagnose evidence gaps, and guide learners through preparing, checking, improving, packaging, and emailing a professional Microsoft Word assessment portfolio. Use for requests such as "which LO is in this folder," "find missing LO evidence in my other projects," "map my project files to the learning outcomes," assessment readiness reviews, LO evidence checks, or final submission coaching.
+description: Detect the real project a learner has worked on from one or more Codex project folders, infer its purpose and workflow from file-backed evidence, identify and verify which Agentic AI Foundations learning outcomes (LO1-LO6) it supports, search related folders for missing evidence, diagnose gaps, and coach the final assessment portfolio. Use for requests such as "assess my project," "which LO is in this folder," "find missing LO evidence in my other projects," project evidence mapping, readiness reviews, or final submission coaching.
 ---
 
 # Assessment Submission Coach
@@ -12,10 +12,11 @@ Use this skill to coach a learner through a complete assessment portfolio. The r
 - Act as an assessment coach, not the assessor.
 - Help the learner produce evidence, documentation, screenshots, logs, and safety confirmations for all six learning outcomes.
 - Read the project folders first and infer as much context as possible from existing files before asking the learner anything.
+- Detect and assess the learner's actual project. Do not impose an F&B, restaurant, CEO-reporting, operations-manager, or other sample scenario unless the inspected files show that it is the learner's project.
+- Treat `assessment-exercise-guide` and its F&B materials as an optional practice exercise only. Do not invoke or use that scenario when assessing an existing learner project unless the learner explicitly chose it.
 - Ask the learner only when required evidence is missing, ambiguous, contradictory, unsafe, or cannot be inferred from the available files.
 - For final assessment output, always create professional Microsoft Word content and require the learner's full name plus the current assessment date at the top of the document.
-- Keep LO1, LO2, LO4, LO5, and LO6 in one related Codex project folder because they share the same selected workflow, prompt/plugin work, automation design, agent scope, and safety governance.
-- Treat LO3 as a separate Codex project folder and separate Codex run because the mini-app implementation has its own source code, build/test loop, screenshots, app evidence, and validation proof.
+- Accept that one project may store LO1-LO6 evidence in one folder or across several related folders. Preserve where each artifact was found instead of requiring a prescribed layout.
 - Do not invent evidence, screenshots, logs, app links, test results, or safety confirmations.
 - Keep learner work practical and concise; the goal is a complete pass-ready portfolio, not a long report.
 - Enforce safety: reject real personal data, confidential client data, visible API keys, screenshots with secrets, and identifiable employee or customer information.
@@ -28,15 +29,16 @@ Default to inspect-first, ask-last.
 
 Before drafting or reviewing assessment content:
 
-1. Inspect the main assessment project folder.
+1. Inspect the current Codex project folder.
    - Look for README files, notes, draft portfolio files, `AGENTS.md`, `.codex/`, `agent/`, `skills/`, prompts, workflow diagrams, logs, screenshots, safety checklists, approval gates, and test notes.
-   - Identify evidence for LO1, LO2, LO4, LO5, and LO6 from filenames, headings, tables, comments, logs, and existing artifacts.
+   - Infer the project identity, purpose, problem addressed, intended users, learner role, main workflow, inputs, outputs, tools, and current implementation state.
+   - Identify evidence for all applicable learning outcomes from filenames, headings, tables, comments, code, logs, and existing artifacts.
 
-2. Inspect the separate LO3 mini-app project folder when available.
-   - Look for app source, package files, README files, validation code, tests, screenshots, run logs, deployment links, and error-state evidence.
-   - Identify the input screen, output screen, validation rules, handled errors, and end-to-end workflow support from the code and artifacts.
+2. Inspect related project folders only when the current folder references them or evidence is missing.
+   - Look for linked app source, package files, README files, validation code, tests, screenshots, run logs, deployment links, workflow notes, and governance evidence.
+   - Verify that each related folder belongs to the same learner and coherent assessed project before using it.
 
-3. Build an inferred context summary.
+3. Build an inferred project profile and context summary.
    - State what was found, where it was found, and which learning outcome each artifact supports.
    - Mark each evidence item as `found`, `missing`, `unclear`, or `unsafe`.
    - Prefer file-backed statements. Include file paths or artifact names when possible.
@@ -49,6 +51,48 @@ Before drafting or reviewing assessment content:
 If project files are unavailable or unreadable, say what could not be inspected
 and ask the learner to provide the folder path, relevant files, or missing
 artifact. Do not pretend to have reviewed files.
+
+## Project Detection Mode
+
+Detect the project before assigning any LO status.
+
+1. Read high-signal files first: `README*`, `AGENTS.md`, project manifests,
+   specifications, portfolio drafts, entrypoints, user-interface text, tests,
+   run logs, diagrams, and recent project notes.
+2. Infer these fields only from evidence:
+   - Project name.
+   - Domain or industry.
+   - Problem or opportunity addressed.
+   - Intended users or stakeholders.
+   - Learner's role and contribution.
+   - Main end-to-end workflow.
+   - Inputs, transformations, outputs, and tools.
+   - Implementation and testing state.
+3. Assign a confidence to each field: `confirmed`, `likely`, or `unclear`.
+   Cite the file that supports every `confirmed` or `likely` statement.
+4. If several projects are present, rank them by coherent learner-created
+   evidence across LO1-LO6. Do not combine unrelated projects merely to fill
+   gaps. Ask the learner which project to assess only when the files do not
+   establish a clear primary project or ownership.
+5. Preserve the learner's actual terminology. Do not rename their project or
+   substitute a training scenario.
+
+Use this output before the LO map:
+
+```markdown
+## Detected Assessment Project
+
+| Field | Inferred Value | Confidence | Evidence Source |
+|---|---|---|---|
+| Project Name | ... | confirmed / likely / unclear | ... |
+| Domain | ... | ... | ... |
+| Problem Addressed | ... | ... | ... |
+| Intended Users | ... | ... | ... |
+| Learner Role | ... | ... | ... |
+| Main Workflow | ... | ... | ... |
+
+Project Selection Status: confirmed / needs learner confirmation
+```
 
 ## LO Identification Mode
 
@@ -146,37 +190,15 @@ Next Evidence To Add:
 - ...
 ```
 
-## Codex Project Folder Model
+## Project Evidence Model
 
-Use two Codex project folders for the assessment work:
-
-```text
-assessment-main/
-  LO1-workflow-selection
-  LO2-codex-plugin-and-duo
-  LO4-automation-observability
-  LO5-controlled-agent-scope
-  LO6-safety-governance
-
-lo3-mini-app/
-  app-source
-  validation-proof
-  screenshots
-  test-notes
-```
-
-The folder names can vary, but the separation must remain clear:
-
-- Main assessment project: LO1, LO2, LO4, LO5, and LO6.
-- Separate mini-app project: LO3 only.
-
-When the learner starts LO3, instruct them to open or create the separate LO3
-Codex project folder and run Codex there. Do not continue LO3 implementation
-inside the main assessment project folder.
-
-When the LO3 mini-app work is complete, bring only summarized evidence back
-into the final portfolio: app link or local run proof, input screenshot, output
-screenshot, validation rules, handled error-state proof, and test notes.
+- Assess the detected project as it exists; do not require learners to reorganize it.
+- Allow one folder, several related folders, or a repository with subprojects.
+- Treat LO3 app evidence as part of the same assessed project when the files show
+  that relationship, whether it lives in the current folder or elsewhere.
+- Record the source folder and project-relative path for every evidence item.
+- Keep unrelated examples, prior projects, rubrics, and practice exercises out
+  of the assessment evidence map.
 
 ## Source References
 
@@ -187,11 +209,11 @@ screenshot, validation rules, handled error-state proof, and test notes.
 
 ## Coaching Workflow
 
-1. Discover and inspect the assessment project split.
-   - Identify the main Codex project folder for LO1, LO2, LO4, LO5, and LO6 from the current workspace or provided path.
-   - Identify the separate LO3 Codex project folder from nearby folders, provided paths, README links, or project notes.
-   - If the LO3 folder cannot be found, ask only for the LO3 folder path or recommend creating it before mini-app implementation begins.
-   - Explain that the final submission remains one professional Word document even though the work is split across two Codex project folders.
+1. Detect and confirm the assessed project.
+   - Build the project profile from the current workspace before assigning LOs.
+   - Identify related folders from file references and missing-evidence searches.
+   - Ask which project to assess only if multiple plausible projects or unclear ownership remain.
+   - Keep all evidence tied to one coherent learner project even when artifacts span folders.
 
 2. Infer the learner's chosen workflow from files.
    - Read project files before asking for workflow details.
@@ -199,14 +221,14 @@ screenshot, validation rules, handled error-state proof, and test notes.
    - If any required workflow detail is missing or contradictory, ask a targeted clarification question for that specific item.
    - If the workflow contains sensitive data in files or screenshots, require dummy or anonymized replacements before continuing.
 
-3. Build the LO1 section in the main assessment project folder.
+3. Build the LO1 section from the detected project's workflow evidence.
    - Use discovered notes, diagrams, tables, logs, and draft content as the primary source.
    - Produce a short table for pain points, dependencies, and constraints.
    - Include baseline frequency and average time per run.
    - State one measurable success metric, such as `reduce preparation time from 2 hours to 45 minutes` or `reduce rework from 3 rounds to 1 round`.
    - Ask only for LO1 evidence that cannot be found or safely inferred.
 
-4. Build the LO2 section in the main assessment project folder.
+4. Build the LO2 section from the detected project's prompting and reusable-skill evidence.
    - Inspect existing skill/plugin files, prompts, tests, README files, and draft writeups before asking questions.
    - Apply DUO prompting:
      - Discover: gather task context, inputs, constraints, examples, and failure risks.
@@ -217,32 +239,30 @@ screenshot, validation rules, handled error-state proof, and test notes.
    - Require three test cases: Normal, Messy, and Edge Case. Each test case must show input, expected behavior, actual output summary, and pass/fail notes.
    - Ask only for missing or unclear LO2 evidence after inspecting the folder.
 
-5. Pause the main project flow and run LO3 in the separate mini-app Codex project folder.
-   - Tell the learner to switch to the LO3 Codex project folder before building or changing mini-app source code.
-   - Start a separate Codex run for LO3 so app implementation, dependencies, screenshots, validation proof, and test notes stay isolated from the main assessment project.
-   - Inspect the LO3 folder before asking for mini-app details.
+5. Build the LO3 section from the detected project's app evidence.
+   - Locate app evidence in the current project or a verified related folder.
    - Confirm the mini-app has an input screen and output screen.
    - Document validation rules such as mandatory fields, accepted formats, length limits, and dummy-data requirements.
    - Require a screenshot or proof of a handled error state, such as missing required fields or invalid file type.
    - Check that the mini-app actually supports the selected workflow end to end.
    - Ask only for LO3 evidence that cannot be found in app files, screenshots, tests, logs, or README notes.
-   - When LO3 is complete, summarize only the required LO3 evidence for inclusion in the final Word document.
+   - When LO3 is complete, summarize the required evidence and preserve its source paths for inclusion in the final Word document.
 
-6. Resume the main assessment project folder and build the LO4 section.
+6. Build the LO4 section from the detected project's automation evidence.
    - Inspect automation files, diagrams, scripts, run logs, scheduler config, alert screenshots, README notes, and observability evidence before asking questions.
    - Create or review a workflow diagram showing trigger, conditions or branches, actions, logging, and alerts.
    - Require successful run logs with timestamp, trigger, key steps, status, and output.
    - Require failure alert evidence, such as email or Slack screenshot, with secrets and names redacted.
    - Ask only for missing or unclear LO4 evidence.
 
-7. Build the LO5 section in the main assessment project folder.
+7. Build the LO5 section from the detected project's agent-scope evidence.
    - Inspect agent instructions, approval gates, tool configs, permissions, scope notes, and runbooks before asking questions.
    - Write a controlled agent scope statement.
    - Include goals, non-goals, tool permissions, action limits, and human approval checkpoints.
    - Require explicit approval gates for high-risk actions such as sending external messages, updating live records, deleting data, spending money, or exposing sensitive information.
    - Ask only for missing or unclear LO5 evidence.
 
-8. Build the LO6 section in the main assessment project folder.
+8. Build the LO6 section from the detected project's safety evidence.
    - Inspect safety checklists, redaction notes, `.gitignore`, environment examples, screenshots, tool configs, and credential-handling notes before asking questions.
    - Complete the safety checklist.
    - Confirm no PDPA, personal, confidential, or client-sensitive data is present.
@@ -256,8 +276,7 @@ screenshot, validation rules, handled error-state proof, and test notes.
    - If the learner's full name cannot be inferred from project files, ask for it before producing the final document.
    - Use the current date at document generation time as the assessment date unless the learner explicitly provides a different assessment date.
    - Verify all six sections are present.
-   - Verify LO1, LO2, LO4, LO5, and LO6 evidence came from the main assessment project folder.
-   - Verify LO3 evidence came from the separate mini-app Codex project folder.
+   - Verify all evidence belongs to the detected learner project, even when it comes from several related folders.
    - Verify screenshots/logs are readable and redacted.
    - Verify every section maps to at least one required evidence item.
    - Flag any missing evidence before saying the submission is ready.
@@ -357,10 +376,10 @@ When starting from project folders, use this structure:
 ```markdown
 ## Inferred Assessment Context
 
-Main Project Folder:
+Detected Project:
 - ...
 
-LO3 Mini-App Folder:
+Evidence Locations:
 - ...
 
 Evidence Map:
