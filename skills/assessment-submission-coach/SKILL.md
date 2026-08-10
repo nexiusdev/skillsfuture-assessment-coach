@@ -1,6 +1,6 @@
 ---
 name: assessment-submission-coach
-description: Guide learners through the Agentic AI Foundations competency-based assessment submission by reading project folders first, inferring assessment context from existing files, and asking only necessary clarification questions. Use when a learner needs help preparing, checking, improving, packaging, and emailing a professional Microsoft Word assessment portfolio covering LO1 workflow selection, LO2 Codex plugin and DUO prompting, LO3 mini-app evidence, LO4 automation and observability, LO5 controlled agent scope, and LO6 safety and governance.
+description: Inspect one or more Codex project folders, identify and verify which Agentic AI Foundations learning outcomes (LO1-LO6) their artifacts support, search related folders for missing LO evidence, diagnose evidence gaps, and guide learners through preparing, checking, improving, packaging, and emailing a professional Microsoft Word assessment portfolio. Use for requests such as "which LO is in this folder," "find missing LO evidence in my other projects," "map my project files to the learning outcomes," assessment readiness reviews, LO evidence checks, or final submission coaching.
 ---
 
 # Assessment Submission Coach
@@ -50,6 +50,102 @@ If project files are unavailable or unreadable, say what could not be inspected
 and ask the learner to provide the folder path, relevant files, or missing
 artifact. Do not pretend to have reviewed files.
 
+## LO Identification Mode
+
+When the learner asks which learning outcomes are present in a Codex project
+folder, inspect the folder and return an artifact-backed LO map before drafting
+portfolio content.
+
+1. Run the bundled scanner against the main project folder:
+
+   ```text
+   python <skill-directory>/scripts/map_project_evidence.py <main-project-folder>
+   ```
+
+   If LO3 is stored in a separate project folder, include it explicitly:
+
+   ```text
+   python <skill-directory>/scripts/map_project_evidence.py <main-project-folder> --lo3-root <lo3-project-folder>
+   ```
+
+2. Treat scanner statuses as triage only. `candidate-complete` means the
+   expected indicators were detected; it does not mean the LO has passed.
+3. Open and read the strongest candidate artifacts for every detected LO.
+   Inspect screenshots or other visual evidence directly when available.
+4. Determine each artifact's role and ownership. Files under `references/`,
+   rubrics, blueprints, blank templates, scaffold generators, and example
+   outputs describe requirements but do not prove learner performance. Do not
+   confirm an LO from those files alone. If authorship or completion is unclear,
+   mark the mapping `ambiguous` and ask only for the missing fact.
+5. Assign one coach-reviewed status to each LO:
+   - `confirmed`: file content directly supports the required evidence.
+   - `partial`: some required evidence exists, but one or more items are absent.
+   - `ambiguous`: an artifact may support the LO, but its meaning or ownership is unclear.
+   - `missing`: no usable evidence was found.
+   - `unsafe`: evidence contains or appears to contain sensitive data, credentials, or unredacted information.
+6. Map a file to multiple LOs only when its content independently supports each
+   mapping. Do not decide from folder or filename alone.
+7. Cite the project-relative path for every confirmed or partial mapping and
+   state the evidence actually found inside it.
+8. Never count source code alone as proof of a successful run, a screenshot as
+   proof without inspecting it, or a checklist filename as a completed safety
+   attestation.
+
+### Search Other Folders For Missing Evidence
+
+After reviewing the main folder, search for every LO whose coach-reviewed status
+is `partial`, `ambiguous`, or `missing`, including LO1, LO2, LO4, LO5, and LO6.
+LO3 follows the same search rules even though it is commonly stored separately.
+
+1. First follow explicit folder paths found in `README`, `AGENTS.md`, assessment
+   notes, portfolio drafts, or project links.
+2. Then inspect explicitly provided project folders with repeatable
+   `--additional-root` arguments. Limit returned candidates to the missing LOs:
+
+   ```text
+   python <skill-directory>/scripts/map_project_evidence.py <main-project-folder> --additional-root <other-project-folder> --additional-root <another-project-folder> --target-lo LO1 --target-lo LO4 --target-lo LO6
+   ```
+
+3. If the learner has one bounded assessment workspace containing several
+   project folders, inspect its immediate child folders with `--search-root`:
+
+   ```text
+   python <skill-directory>/scripts/map_project_evidence.py <main-project-folder> --search-root <assessment-workspace-folder> --target-lo LO2 --target-lo LO5
+   ```
+
+4. Do not use a drive root, user home, broad `Documents` folder, network share,
+   or unrelated workspace as `--search-root`. If no bounded assessment workspace
+   is known, ask the learner for the other project folder or assessment workspace
+   path instead of scanning broadly.
+5. Verify every cross-folder candidate belongs to the same learner, assessment,
+   and selected workflow. Mark unrelated, copied, example, or ownership-unclear
+   evidence `ambiguous` and do not use it in the portfolio.
+6. Preserve the source folder and project-relative path in the evidence map.
+   Never copy or merge files merely to make an LO appear complete.
+7. If evidence is still not found, keep the LO `missing`, explain the folders
+   searched, and recommend the smallest activity needed to create it.
+
+Use this learner-facing output:
+
+```markdown
+## Project Learning Outcome Map
+
+Project Folder: <path>
+
+| LO | Coach Status | Source Folder | Evidence Role | Evidence Files | What the Evidence Shows | Gaps |
+|---|---|---|---|---|---|---|
+| LO1 | confirmed / partial / ambiguous / missing / unsafe | ... | learner-created / reference-only / unclear | ... | ... | ... |
+
+Primary LO(s) Demonstrated:
+- ...
+
+Supporting LO(s):
+- ...
+
+Next Evidence To Add:
+- ...
+```
+
 ## Codex Project Folder Model
 
 Use two Codex project folders for the assessment work:
@@ -87,6 +183,7 @@ screenshot, validation rules, handled error-state proof, and test notes.
 - Read `references/assessment-blueprint.md` when checking requirements, mapping sections to learning outcomes, or diagnosing gaps.
 - Use `assets/learner-submission-template.md` when the learner asks for a starting document, section structure, or final Word document content.
 - Run `scripts/check_submission.py <path-to-markdown-or-text-file>` when a learner has a draft and wants a quick completeness check.
+- Resolve paths relative to this `SKILL.md`, then run `scripts/map_project_evidence.py <main-project-folder>` when identifying which LOs a Codex project folder supports. For missing LO evidence, add repeatable `--additional-root`, bounded `--search-root`, and `--target-lo` arguments. Review candidates against the actual files before reporting coach-confirmed statuses.
 
 ## Coaching Workflow
 

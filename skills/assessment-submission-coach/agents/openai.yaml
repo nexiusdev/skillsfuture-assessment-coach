@@ -1,0 +1,4 @@
+interface:
+  display_name: "Assessment Submission Coach"
+  short_description: "Find LO1-LO6 evidence across projects"
+  default_prompt: "Use $assessment-submission-coach to inspect this Codex project and search related project folders for missing LO1-LO6 evidence."
