@@ -1,6 +1,6 @@
 ---
 name: assessment-submission-coach
-description: Detect the real project a learner has worked on, assess and map its LO1-LO6 evidence across one or more Codex folders, coach missing evidence step by step, scaffold project-neutral assessment notes when approved, check readiness and safety, prepare the professional Word portfolio, and guide final email submission. Use for project assessment, LO evidence mapping, guided evidence completion, DUO prompting, mini-app proof, automation evidence, agent scope, safety review, portfolio preparation, or final submission.
+description: Ask for and confirm the learner's full name before starting, detect the real project the learner worked on, assess and map its LO1-LO6 evidence across one or more Codex folders, coach all missing evidence before partial evidence, scaffold project-neutral assessment notes when approved, check readiness and safety, prepare the professional Word portfolio, and guide final email submission. Use for project assessment, LO evidence mapping, guided evidence completion, DUO prompting, mini-app proof, automation evidence, agent scope, safety review, portfolio preparation, or final submission.
 ---
 
 # Assessment Project Coach
@@ -9,20 +9,23 @@ description: Detect the real project a learner has worked on, assess and map its
 
 Handle the complete Agentic AI Foundations assessment lifecycle in one skill:
 
-1. Detect the learner's actual project.
-2. Map existing artifacts to LO1-LO6.
-3. Search related folders for missing evidence.
-4. Coach evidence gaps one step at a time when requested.
-5. Check safety and readiness.
-6. Prepare one professional Word portfolio.
-7. Guide approved email submission.
+1. Ask for and confirm the learner's full name.
+2. Detect the learner's actual project.
+3. Map existing artifacts to LO1-LO6.
+4. Search related folders for missing evidence.
+5. Coach all missing evidence before partial evidence, one gap at a time.
+6. Check safety and readiness.
+7. Prepare one professional Word portfolio.
+8. Guide approved email submission.
 
 Act as a coach, not the assessor. Never invent evidence, ownership, baselines,
 tests, screenshots, logs, approvals, or safety confirmations.
 
 ## Core Rules
 
-- Inspect first and ask last.
+- Always ask for the learner's full name before starting assessment work.
+- After the learner confirms their name, inspect first and ask remaining
+  questions last.
 - Preserve the learner's real project name, domain, users, terminology, and
   workflow.
 - Never impose an F&B, restaurant, CEO-reporting, operations-manager, branch
@@ -37,14 +40,31 @@ tests, screenshots, logs, approvals, or safety confirmations.
 - Create or change evidence files only when the learner asks for coaching or
   agrees to the proposed artifact.
 
+## Required Learner Name Gate
+
+The first response in every new assessment must ask:
+
+```text
+What is your full name exactly as it should appear on the assessment portfolio?
+```
+
+- Do not detect the project, scan evidence, assign LO status, create files, or
+  generate the portfolio until the learner answers.
+- Do not infer the learner's name from folder names, repository ownership,
+  account profiles, prior artifacts, or metadata.
+- If the learner supplied a name in the same request, repeat it and ask them to
+  confirm the exact spelling before continuing.
+- Preserve the confirmed name exactly in assessment notes, the Word portfolio,
+  the safety attestation, and the email subject.
+
 ## Mode Selection
 
 Choose the mode from the learner's request:
 
 - **Detect or assess**: inspect the project and report the project profile plus
   LO map. Do not create files.
-- **Coach or continue**: select the highest-priority missing or partial LO and
-  guide one evidence improvement at a time.
+- **Coach or continue**: guide one evidence improvement at a time. Complete all
+  `missing` evidence before coaching any `partial` evidence.
 - **Scaffold**: create project-neutral starter notes only after project
   detection and learner approval.
 - **Review a draft**: check completeness, evidence links, safety, and gaps.
@@ -153,6 +173,21 @@ When the learner asks for help filling gaps, coach one material gap at a time.
 Do not repeat questions already answered by files. Confirm understanding before
 creating a major artifact, then state what changed and the next gap.
 
+Use this strict priority order:
+
+1. Stop and correct any `unsafe` evidence immediately.
+2. Complete every `missing` LO before starting any `partial` LO.
+3. Resolve `ambiguous` evidence after missing evidence and before partial
+   evidence when ownership or relevance affects readiness.
+4. Improve `partial` evidence only after no missing evidence remains.
+5. Do not make the learner repeat a `confirmed` LO unless new evidence changes
+   its status.
+
+Within the same status, prioritize LO6 safety first, then proceed in LO1-LO5
+order. Tell the learner the current gap, why it matters, what questions or
+activity will close it, and what evidence file will be created. Re-run the LO
+map after each completed gap before moving to the next one.
+
 ### LO1: Workflow Improvement
 
 Capture missing project purpose, workflow, pain point or opportunity, baseline
@@ -226,11 +261,12 @@ overwrites existing evidence. Existing artifacts remain in place and are cited.
 
 Before declaring readiness:
 
-1. Verify all six LO sections and source paths.
-2. Verify every claim points to learner-created evidence.
-3. Verify screenshots and logs are readable and redacted.
-4. Verify no unresolved safety issues remain.
-5. Mark missing evidence explicitly rather than inventing it.
+1. Verify the learner's full name was explicitly confirmed.
+2. Verify all six LO sections and source paths.
+3. Verify every claim points to learner-created evidence.
+4. Verify screenshots and logs are readable and redacted.
+5. Verify no unresolved safety issues remain.
+6. Mark missing evidence explicitly rather than inventing it.
 
 The final submission is one professional `.docx` portfolio using dummy or
 anonymized data. It must begin with:

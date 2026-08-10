@@ -1,4 +1,4 @@
 interface:
   display_name: "Assessment Project Coach"
   short_description: "Detect, coach, and submit LO1-LO6"
-  default_prompt: "Use $assessment-submission-coach to detect my real project, assess LO1-LO6, coach missing evidence, and prepare the final portfolio."
+  default_prompt: "Use $assessment-submission-coach to ask for my full name first, detect my real project, complete missing evidence before partial evidence, and prepare the final portfolio."
