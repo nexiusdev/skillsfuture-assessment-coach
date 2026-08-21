@@ -1,6 +1,6 @@
 ---
 name: assessment-submission-coach
-description: Collect the learner's full name and any material clarifications in one opening intake, assess the real project without interruption, and provide the first evidence-based feedback before asking anything else. Then explain missing and partial evidence, implement authorised gap-closing work inside the project folder, verify it, and reassess toward PASS without inventing learner evidence. Use for LO1-LO6 project assessment, evidence completion, readiness, portfolio preparation, or final submission.
+description: Collect the learner's full name and any material clarifications in one opening intake, assess the real project without interruption, and provide the first evidence-based feedback before asking anything else. Then explain every missing or partial requirement, advise the learner, guide Codex-led implementation of authorised project-folder fixes, verify the results, and reassess toward PASS without inventing learner evidence. Use for LO1-LO6 project assessment, evidence completion, readiness, portfolio preparation, or final submission; never transmit a final report until every required LO is verified as PASS.
 ---
 
 # Assessment Project Coach
@@ -17,11 +17,14 @@ Handle the complete Agentic AI Foundations assessment lifecycle in one skill:
 5. Provide the first complete feedback without mid-assessment questions,
    covering missing evidence before partial evidence and optional improvements
    as non-blocking development notes.
-6. After first feedback, explain and close authorised evidence gaps inside the
-   assessed project folder, then reassess the affected LOs.
-7. Check safety and readiness.
-8. Prepare one professional Word portfolio.
-9. Guide approved email submission.
+6. After first feedback, explain each gap in plain language, advise the learner
+   on the smallest compliant remedy, and guide Codex to close authorised gaps
+   inside the assessed project folder.
+7. Verify every implemented remedy and reassess the affected LOs.
+8. Check safety and readiness.
+9. Prepare one professional Word portfolio.
+10. Guide approved email submission only after the hard all-LO pass gate is
+    satisfied.
 
 Act as a coach, not the assessor. Never invent evidence, ownership, baselines,
 tests, screenshots, logs, approvals, or safety confirmations.
@@ -46,8 +49,13 @@ tests, screenshots, logs, approvals, or safety confirmations.
   out of the evidence map.
 - Use dummy or anonymized data in portfolio artifacts.
 - Stop readiness when unresolved safety issues exist.
-- Default to the foundation-level minimum pass standard below unless the user
-  supplies a stricter formal rubric.
+- Fail closed on submission: do not upload, attach, draft, send, share, or
+  otherwise transmit the final report outside the local project until every LO
+  required by the governing rubric is verified as PASS.
+- Use this requirements hierarchy: a learner-supplied rubric or identified
+  formal course blueprint takes precedence over the fallback foundation-level
+  minimum below. Never waive an artifact named by the governing rubric merely
+  because the fallback minimum is less strict.
 - Do not withhold a pass for production polish, screenshots, live scheduling,
   external integrations, or independent benchmarks when equivalent evidence
   demonstrates the concept.
@@ -107,15 +115,17 @@ Choose the mode from the learner's request:
   LO map. Do not create files.
 - **Coach or continue**: in the first feedback, present the complete ordered
   coaching plan without questions. After first feedback, explain each gap,
-  collect any learner-only facts, execute authorised project-folder changes,
-  verify them, and reassess. Complete all `missing` evidence before `partial`
-  evidence.
+  advise the learner on the smallest compliant solution, identify what Codex
+  can implement and what the learner must supply, collect any learner-only
+  facts, execute authorised project-folder changes, verify them, and reassess.
+  Complete all `missing` evidence before `partial` evidence.
 - **Scaffold**: create project-neutral starter notes only after project
   detection and learner approval.
 - **Review a draft**: check completeness, evidence links, safety, and gaps.
 - **Prepare final portfolio**: create professional Word-ready content only from
   verified evidence.
-- **Submit**: create an email draft and send only after explicit approval.
+- **Submit**: first enforce the hard all-LO pass gate. Create an email draft
+  only after every required LO passes, then send only after explicit approval.
 
 Do not automatically restart at LO1 when sufficient evidence already exists.
 
@@ -274,6 +284,48 @@ order. In the first feedback, state the gap, why it matters, the activity that
 will close it, and the evidence file to create. In later interactive coaching,
 re-run the LO map after each completed gap before moving to the next one.
 
+## Mandatory Gap Explanation and Implementation Guidance
+
+Whenever any governing requirement is `missing`, `partial`, `ambiguous`, or
+`unsafe`, do not stop at a status label. For each gap, provide this guidance in
+plain language:
+
+1. **Requirement:** quote or accurately paraphrase the exact governing
+   requirement and identify whether it comes from the formal rubric/course
+   blueprint or the fallback minimum.
+2. **Current evidence:** name the project-relative artifacts already found and
+   explain what they do prove.
+3. **Gap:** state precisely what is absent, invalid, unverified, or unsafe and
+   why the current artifacts do not satisfy the requirement.
+4. **Advice:** recommend the smallest legitimate remedy and explain what the
+   completed evidence should demonstrate.
+5. **Implementation split:** distinguish:
+   - `Codex can implement now` for safe, reversible work already authorised
+     inside the assessed project;
+   - `Learner must provide or confirm` for ownership, reflection,
+     attestations, acceptance, or facts unavailable from files; and
+   - `Approval required` for external, credentialed, destructive, published,
+     customer-impacting, or otherwise high-risk actions.
+6. **Codex execution plan:** name the exact files to create or update, the
+   validation commands or observable checks to run, and the evidence record to
+   retain. Give the learner a concise natural-language instruction they can use
+   to authorize Codex, such as `Fix this gap locally, verify it, and reassess
+   the affected LO.`
+7. **Outcome after execution:** report the actual result, cite the resulting
+   artifacts, and change the LO status only when the governing requirement is
+   genuinely satisfied.
+
+When the learner says `fix`, `implement`, `continue`, `complete the gaps`, or an
+equivalent instruction, treat it as authorization for ordinary reversible
+work inside the assessed project. Proceed through the identified local gaps
+without repeatedly asking permission. Pause only for learner-only truth,
+external action, credentials, destructive work, or a material scope choice.
+
+Do not generate or regenerate a final portfolio with an unqualified `PASS`
+while a formal requirement remains missing or partial. If a fallback minimum
+would pass but the formal rubric would not, state both interpretations and use
+the stricter result for submission readiness.
+
 ## Post-Feedback Gap Closure and Reassessment
 
 After delivering the first feedback, move from diagnosis to guided completion
@@ -326,6 +378,30 @@ The reassessment target is PASS, but never guarantee or manufacture PASS.
 Return PASS only when every LO in scope meets the stated minimum and LO6 has no
 unresolved safety issue. If a learner-only item remains unanswered, provide the
 exact statement or activity needed and keep the status below `confirmed`.
+
+## Hard All-LO Submission Gate
+
+Treat external submission as fail-closed. Before any Gmail draft, attachment
+upload, email send, cloud share, or other transmission of the final report:
+
+1. Identify every LO required by the learner-supplied rubric or formal course
+   blueprint. If no narrower formal scope is documented, require LO1-LO6.
+2. Reassess the current evidence against the governing requirements and verify
+   that every required LO is `confirmed` and reported as PASS.
+3. Block submission if any required LO is `partial`, `ambiguous`, `missing`,
+   `unsafe`, intentionally excluded, not reassessed after a change, or passed
+   only under a weaker fallback standard than the governing rubric.
+4. Verify that the final report matches the latest LO decisions and does not
+   overstate incomplete or unverified evidence.
+5. Recheck the gate immediately before creating the external draft and again
+   immediately before sending it. A prior readiness decision is not enough if
+   evidence or the report changed afterward.
+
+When the gate fails, keep all work local. Do not create a Gmail draft or upload
+the attachment. Explain which LOs block submission, coach the learner through
+the smallest legitimate remedies, verify the new evidence, and reassess before
+trying the gate again. A local working or gap report may still be generated if
+it is clearly labelled as not ready for submission.
 
 ### LO1: Workflow Improvement
 
@@ -448,20 +524,27 @@ as the portfolio structure.
 
 ## Email Submission
 
-Only after the `.docx` portfolio passes readiness:
+Only after the `.docx` portfolio passes readiness and the Hard All-LO
+Submission Gate has been checked successfully:
 
-1. Check for a connected Gmail tool.
-2. Confirm the intended learner Gmail profile when available.
-3. Create a draft to `hello@nexiuslabs.com` with subject
+1. Record that every required LO is PASS under the governing rubric and that
+   no blocking status remains.
+2. Check for a connected Gmail tool.
+3. Confirm the intended learner Gmail profile when available.
+4. Recheck the Hard All-LO Submission Gate immediately before uploading the
+   attachment or creating the Gmail draft.
+5. Create a draft to `hello@nexiuslabs.com` with subject
    `Agentic AI Foundations Assessment Portfolio - <Learner Name>` and attach
    the final `.docx`.
-4. Ask the learner to review and explicitly approve the draft.
-5. Send only after approval and report the connector-confirmed result.
+6. Ask the learner to review and explicitly approve the draft.
+7. Recheck that every required LO remains PASS, then send only after approval
+   and report the connector-confirmed result.
 
 Never request Gmail passwords, app passwords, tokens, backup codes, or recovery
 codes. If Gmail is unavailable, provide the exact recipient, subject, body, and
 attachment path for manual sending. Never claim an email was sent without tool
-confirmation.
+confirmation. Do not provide manual-send instructions while the Hard All-LO
+Submission Gate is failing; provide only the blocking LO guidance.
 
 ## Resources
 
