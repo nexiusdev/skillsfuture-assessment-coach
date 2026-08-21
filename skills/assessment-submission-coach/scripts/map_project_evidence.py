@@ -61,11 +61,8 @@ LO_SIGNALS: dict[str, list[Signal]] = {
     "LO3": [
         signal("mini-app path", r"lo3|mini[-_ ]?app|web[-_ ]?app|(^|/)(src|app)(/|$)", 3),
         signal("app package or entrypoint", r"package\.json|index\.html|app\.(py|js|jsx|ts|tsx)", 2),
-        signal("input interface", r"input screen|<form|textarea|file upload|type=[\"']file|submit"),
-        signal("output or history", r"output screen|history|historical|retrieve|search|filter"),
-        signal("validation", r"validation|required field|invalid|error state|handled error"),
-        signal("persistence", r"localStorage|database|json file|persist|storage"),
-        signal("app proof", r"app link|screenshot|local run|deployment"),
+        signal("visible UI implementation", r"<main|<body|<section|<button|className=|streamlit|gradio|interface|user interface|\bui\b", 2),
+        signal("UI output evidence", r"ui output|output screen|app link|screenshot|screen capture|local preview|live preview|deployment", 4),
     ],
     "LO4": [
         signal("automation path", r"(^|/)(automation|workflows?)(/|$)", 3),
@@ -98,7 +95,7 @@ LO_SIGNALS: dict[str, list[Signal]] = {
 REQUIREMENT_LABELS = {
     "LO1": ["workflow and business context", "pain point", "baseline", "dependencies or constraints", "success measure"],
     "LO2": ["Codex skill file", "plugin manifest", "DUO prompting", "test cases"],
-    "LO3": ["input interface", "output or history", "validation", "app proof"],
+    "LO3": ["UI output evidence"],
     "LO4": ["workflow diagram", "trigger and branching", "logging", "failure handling", "successful run"],
     "LO5": ["controlled scope", "goals and non-goals", "tool limits", "action limits", "human approval"],
     "LO6": ["safety checklist", "dummy or anonymized data", "redaction or privacy", "credential security", "least privilege"],
@@ -303,7 +300,7 @@ def render_markdown(payload: dict) -> str:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project_root", type=Path, help="Main Codex project folder to inspect")
-    parser.add_argument("--lo3-root", type=Path, help="Optional separate LO3 mini-app project folder")
+    parser.add_argument("--lo3-root", type=Path, help="Optional separate LO3 vibe-coded UI project folder")
     parser.add_argument(
         "--additional-root", action="append", default=[], type=Path,
         help="Additional project folder to inspect; repeat for multiple folders",
