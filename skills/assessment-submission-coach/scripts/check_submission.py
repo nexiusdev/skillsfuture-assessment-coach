@@ -25,11 +25,7 @@ REQUIRED_PATTERNS = {
         r"edge case",
     ],
     "Section 3 / LO3": [
-        r"mini-app|app",
-        r"input screen",
-        r"output screen",
-        r"validation",
-        r"error state|handled error",
+        r"ui output|user interface|interface screenshot|ui screenshot|app screenshot|live app|live preview|local preview",
     ],
     "Section 4 / LO4": [
         r"trigger",

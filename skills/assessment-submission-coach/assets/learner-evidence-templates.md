@@ -92,20 +92,17 @@ Evidence Sources:
 - Pass or fail:
 ```
 
-## LO3 Helper or Mini-App
+## LO3 Independent Vibe-Coded UI Output
 
 ```markdown
-# LO3 AI Helper or Mini-App
+# LO3 Independent Vibe-Coded UI Output
 
 Purpose and User:
 Relationship to Detected Workflow:
 Implementation Path or Link:
-Input Evidence:
-Output Evidence:
-Validation Rules:
-Handled Error Evidence:
-Working Run or Screenshot Evidence:
-Known Limitations:
+Learner Ownership Confirmation:
+UI Output Evidence (Live App, Local Preview, or Screenshot):
+Optional Implementation Notes:
 ```
 
 ## LO4 Automation and Observability

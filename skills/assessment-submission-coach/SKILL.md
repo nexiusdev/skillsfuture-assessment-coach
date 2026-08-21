@@ -1,6 +1,6 @@
 ---
 name: assessment-submission-coach
-description: Ask for and confirm the learner's full name before starting, detect the real project the learner worked on, assess and map its LO1-LO6 evidence across one or more Codex folders, coach all missing evidence before partial evidence, scaffold project-neutral assessment notes when approved, check readiness and safety, prepare the professional Word portfolio, and guide final email submission. Use for project assessment, LO evidence mapping, guided evidence completion, DUO prompting, mini-app proof, automation evidence, agent scope, safety review, portfolio preparation, or final submission.
+description: Ask for and confirm the learner's full name before starting, detect the real project the learner worked on, assess and map its LO1-LO6 evidence across one or more Codex folders, coach all missing evidence before partial evidence, scaffold project-neutral assessment notes when approved, check readiness and safety, prepare the professional Word portfolio, and guide final email submission. Use for project assessment, LO evidence mapping, guided evidence completion, DUO prompting, vibe-coded UI output evidence, automation evidence, agent scope, safety review, portfolio preparation, or final submission.
 ---
 
 # Assessment Project Coach
@@ -213,12 +213,24 @@ Recommended notes:
 - `assessment-evidence/LO2-duo-and-reusable-skill.md`
 - `assessment-evidence/LO2-test-cases.md`
 
-### LO3: AI Helper or Mini-App
+### LO3: Independent Vibe-Coded UI Output
 
-Use the existing helper or app when present. Otherwise coach the smallest
-relevant solution supporting the detected workflow. Require user and purpose,
-inputs, outputs, end-to-end support, validation, handled error evidence, and
-working proof. Do not force a web app or particular technology.
+Assess whether the learner can use Codex independently to produce a visible UI
+for the detected project. The only required LO3 performance evidence is a
+learner-created UI output that can be inspected, such as a live app, local
+preview, or readable screenshot.
+
+- Confirm the UI belongs to the learner's detected project and that the learner
+  identifies it as their vibe-coded output.
+- Accept any suitable interface technology or format. Do not require a web app,
+  AI-powered feature, form, database, deployment, input screen, validation,
+  error state, automated test, or end-to-end workflow unless the learner's own
+  project specifically depends on it.
+- Treat source code, package files, filenames, or build logs without a visible
+  interface as candidate evidence only. Ask for one readable UI capture or live
+  preview rather than adding unrelated implementation requirements.
+- Mark LO3 `confirmed` when the visible UI output is inspectable and ownership
+  is clear. Record optional implementation details only when already available.
 
 Recommended note: `assessment-evidence/LO3-helper-or-mini-app.md`.
 

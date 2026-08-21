@@ -109,17 +109,14 @@ Evidence Sources: Missing
 - Actual result: Missing
 - Pass or fail: Missing
 """,
-        "LO3-helper-or-mini-app.md": """# LO3 AI Helper or Mini-App
+        "LO3-helper-or-mini-app.md": """# LO3 Independent Vibe-Coded UI Output
 
 Purpose and User: Missing
 Relationship to Detected Workflow: Missing
 Implementation Path or Link: Missing
-Input Evidence: Missing
-Output Evidence: Missing
-Validation Rules: Missing
-Handled Error Evidence: Missing
-Working Run or Screenshot Evidence: Missing
-Known Limitations: Missing
+Learner Ownership Confirmation: Missing
+UI Output Evidence (Live App, Local Preview, or Screenshot): Missing
+Optional Implementation Notes: Missing
 """,
         "LO4-automation-and-observability.md": """# LO4 Automation and Observability
 
