@@ -22,5 +22,14 @@
 - Do not force a common F&B, reporting, or web-app scenario.
 - Use examples only when clearly labeled and requested.
 - Keep simulated evidence clearly labeled.
+- Assess demonstrated foundation concepts rather than production readiness.
+- Accept concise evidence, learner-reported estimates, local runs, text logs,
+  chat records, and clearly labelled simulations when they demonstrate the
+  required concept.
+- Treat screenshots, live schedulers, external integrations, dashboards, and
+  independent benchmarks as optional development improvements when equivalent
+  evidence exists.
+- Mark an LO partial only when its foundation minimum is not met; do not block a
+  pass for optional polish.
 - Do not count templates or examples as learner evidence.
 - Resolve safety issues before declaring readiness.
