@@ -289,7 +289,7 @@ Only after the `.docx` portfolio passes readiness:
 
 1. Check for a connected Gmail tool.
 2. Confirm the intended learner Gmail profile when available.
-3. Create a draft to `melverick@nexiuslabs.com` with subject
+3. Create a draft to `hello@nexiuslabs.com` with subject
    `Agentic AI Foundations Assessment Portfolio - <Learner Name>` and attach
    the final `.docx`.
 4. Ask the learner to review and explicitly approve the draft.

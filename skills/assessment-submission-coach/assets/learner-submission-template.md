@@ -111,7 +111,7 @@ Date: ___________________________________
 
 ## Final Email Submission
 
-Recipient: melverick@nexiuslabs.com
+Recipient: hello@nexiuslabs.com
 
 Subject: Agentic AI Foundations Assessment Portfolio - ____________________
 
