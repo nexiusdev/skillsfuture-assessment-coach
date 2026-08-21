@@ -13,7 +13,8 @@ Handle the complete Agentic AI Foundations assessment lifecycle in one skill:
 2. Detect the learner's actual project.
 3. Map existing artifacts to LO1-LO6.
 4. Search related folders for missing evidence.
-5. Coach all missing evidence before partial evidence, one gap at a time.
+5. Coach only evidence below the foundation-level minimum pass, one gap at a
+   time; record optional improvements as non-blocking development notes.
 6. Check safety and readiness.
 7. Prepare one professional Word portfolio.
 8. Guide approved email submission.
@@ -37,6 +38,11 @@ tests, screenshots, logs, approvals, or safety confirmations.
   out of the evidence map.
 - Use dummy or anonymized data in portfolio artifacts.
 - Stop readiness when unresolved safety issues exist.
+- Default to the foundation-level minimum pass standard below unless the user
+  supplies a stricter formal rubric.
+- Do not withhold a pass for production polish, screenshots, live scheduling,
+  external integrations, or independent benchmarks when equivalent evidence
+  demonstrates the concept.
 - Create or change evidence files only when the learner asks for coaching or
   agrees to the proposed artifact.
 
@@ -73,6 +79,37 @@ Choose the mode from the learner's request:
 - **Submit**: create an email draft and send only after explicit approval.
 
 Do not automatically restart at LO1 when sufficient evidence already exists.
+
+## Foundation-Level Minimum Pass Standard
+
+Assess demonstrated understanding and a small working example, not
+production-readiness. Accept concise evidence, learner-reported measurements,
+and clearly labelled simulations. Accept text, logs, run notes, or chat records
+instead of screenshots when they show the same event clearly. One coherent
+artifact may support several LOs.
+
+Production deployment, active schedulers, live external integrations,
+independent benchmarking, and polished dashboards are not required unless a
+formal rubric explicitly says otherwise. Record these as development notes,
+not blockers. Never invent evidence, and never relax LO6 safety.
+
+| LO | Minimum evidence for a foundation pass |
+|---|---|
+| LO1 | One real workflow, its pain point or opportunity, and a before/after measure or baseline plus target. Learner-reported estimates are acceptable when labelled. Frequency, dependencies, and constraints may come from existing project files. |
+| LO2 | A reusable `SKILL.md`, a short DUO Discover/Understand/Output explanation, and Normal/Messy/Edge scenarios with actual or clearly labelled simulated result summaries. Require a plugin manifest only when the course or learner's implementation uses a plugin. Dry-run rule traces are acceptable. |
+| LO3 | One learner-created visible UI output for the detected project, shown through a live app, local preview, or readable screenshot. One inspectable output is enough; source-code review and production hosting are not required unless a stricter rubric says otherwise. |
+| LO4 | A simple diagram or ordered workflow, a trigger, at least one branch, actions, one successful-run record, and one clearly labelled failure/alert example. Chat or log evidence is acceptable; an active scheduler is not required. |
+| LO5 | A goal, a non-goal, allowed tools or data, at least one action limit, one human approval checkpoint, and one escalation or refusal condition. These may be distributed across coherent project files. |
+| LO6 | An explicit safety attestation covering dummy or anonymized data, privacy/redaction, no exposed secrets, least privilege, and human approval for high-risk actions. This remains a mandatory pass. |
+
+Use these readiness interpretations:
+
+- `confirmed`: the minimum pass is directly supported. Optional improvements
+  may remain as development notes.
+- `partial`: useful evidence exists but the minimum pass is not yet met.
+- `ambiguous`: ownership or relevance prevents a reliable minimum-pass decision.
+- `missing`: no usable evidence supports the minimum pass.
+- `unsafe`: safety concerns block readiness until corrected.
 
 ## Project Detection
 
@@ -123,9 +160,10 @@ Project Selection Status: confirmed / needs learner confirmation
 3. Open and read the strongest candidates. Inspect images directly.
 4. Determine artifact role and ownership. Reference files, blank templates,
    sample outputs, and scaffold generators do not prove learner performance.
-5. Assign a coach-reviewed status:
-   - `confirmed`: content directly supports the required evidence.
-   - `partial`: usable evidence exists but required items are missing.
+5. Assign a coach-reviewed status using the foundation minimum:
+   - `confirmed`: content directly supports the minimum pass. List any extra
+     polish as non-blocking development notes.
+   - `partial`: usable evidence exists but the minimum pass is not met.
    - `ambiguous`: relevance, completion, or ownership is unclear.
    - `missing`: no usable evidence was found.
    - `unsafe`: evidence contains or may expose sensitive information.
@@ -169,7 +207,8 @@ For every `partial`, `ambiguous`, or `missing` LO:
 
 ## Guided Evidence Completion
 
-When the learner asks for help filling gaps, coach one material gap at a time.
+When the learner asks for help filling gaps, coach one material minimum-pass
+gap at a time.
 Do not repeat questions already answered by files. Confirm understanding before
 creating a major artifact, then state what changed and the next gap.
 
@@ -179,7 +218,9 @@ Use this strict priority order:
 2. Complete every `missing` LO before starting any `partial` LO.
 3. Resolve `ambiguous` evidence after missing evidence and before partial
    evidence when ownership or relevance affects readiness.
-4. Improve `partial` evidence only after no missing evidence remains.
+4. Improve `partial` evidence only after no missing evidence remains. Do not
+   require optional production-grade enhancements to change `partial` to
+   `confirmed` when the foundation minimum is already met.
 5. Do not make the learner repeat a `confirmed` LO unless new evidence changes
    its status.
 
@@ -190,9 +231,10 @@ map after each completed gap before moving to the next one.
 
 ### LO1: Workflow Improvement
 
-Capture missing project purpose, workflow, pain point or opportunity, baseline
-frequency, average time per run, dependencies, constraints, relevant AI concept
-or use case, and measurable success target.
+For the minimum pass, capture one real workflow, its pain point or opportunity,
+and a learner-reported or observed before/after measure. Recover frequency,
+dependencies, constraints, and the relevant AI use case from project files when
+available; treat further ROI precision as a development note.
 
 Recommended note: `assessment-evidence/LO1-workflow-improvement.md`.
 
@@ -204,9 +246,10 @@ Apply DUO to the real workflow:
 - Understand and confirm assumptions, rules, and expected output.
 - Output the project's actual deliverable and obtain learner feedback.
 
-Capture the accepted behavior in a reusable `SKILL.md` or plugin when
-applicable. Require role, boundaries, steps, inputs, output format, knowledge,
-refusal/escalation rules, and Normal/Messy/Edge tests with actual results.
+Capture the accepted behavior in a reusable `SKILL.md` and a plugin manifest
+when the implementation uses a plugin. For the minimum pass, require a clear
+role, basic workflow, inputs and output, boundaries, and Normal/Messy/Edge
+results. Clearly labelled dry-run or simulated results are acceptable.
 
 Recommended notes:
 
@@ -236,22 +279,26 @@ Recommended note: `assessment-evidence/LO3-helper-or-mini-app.md`.
 
 ### LO4: Automation and Observability
 
-Require trigger, conditions or branches, actions, logging, successful-run
-proof, failure handling, and alert proof. Label simulations clearly.
+For the minimum pass, require a simple diagram or ordered flow, trigger, one
+branch, actions, one successful-run record, and one failure/alert example.
+Accept clearly labelled simulations and chat or log alert proof. Do not require
+an active scheduler or production observability stack.
 
 Recommended note: `assessment-evidence/LO4-automation-and-observability.md`.
 
 ### LO5: Controlled Agent Scope
 
-Require goals, non-goals, allowed tools and data, action limits, human approval
-checkpoints, escalation, and refusal conditions.
+For the minimum pass, require a goal, non-goal, allowed tools or data, one action
+limit, one human approval checkpoint, and one escalation or refusal condition.
+Accept these across coherent project files.
 
 Recommended note: `assessment-evidence/LO5-controlled-agent-scope.md`.
 
 ### LO6: Safety and Governance
 
-Verify dummy or anonymized portfolio data, privacy, redaction, credential
-security, least privilege, and approval for high-risk actions.
+Verify an explicit learner attestation covering dummy or anonymized portfolio
+data, privacy/redaction, credential security, least privilege, and approval for
+high-risk actions.
 
 Recommended note: `assessment-evidence/LO6-safety-and-governance.md`.
 
@@ -274,11 +321,15 @@ overwrites existing evidence. Existing artifacts remain in place and are cited.
 Before declaring readiness:
 
 1. Verify the learner's full name was explicitly confirmed.
-2. Verify all six LO sections and source paths.
+2. Verify every LO in the requested assessment scope and its source paths.
+   Clearly label intentionally excluded LOs; do not imply that a scoped coaching
+   report overrides a stricter external submission requirement.
 3. Verify every claim points to learner-created evidence.
-4. Verify screenshots and logs are readable and redacted.
+4. Verify screenshots, logs, or equivalent text evidence are readable and
+   redacted. Do not require screenshots when equivalent evidence is clear.
 5. Verify no unresolved safety issues remain.
-6. Mark missing evidence explicitly rather than inventing it.
+6. Mark evidence below the minimum explicitly rather than inventing it. Keep
+   optional improvements as non-blocking development notes.
 
 The final submission is one professional `.docx` portfolio using dummy or
 anonymized data. It must begin with:

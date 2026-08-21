@@ -20,6 +20,12 @@ The skill includes:
 - Professional Word portfolio structure.
 - Approval-gated Gmail submission guidance.
 
+Assessments use a foundation-level minimum viable pass by default: concise
+learner evidence, local runs, text logs, chat records, and clearly labelled
+simulations are acceptable. Production deployment, live scheduling, external
+integrations, screenshots, and independent benchmarks are development notes
+when equivalent evidence exists. Safety remains a mandatory pass.
+
 ## Install
 
 ### Windows PowerShell

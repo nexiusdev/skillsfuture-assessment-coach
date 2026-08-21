@@ -19,6 +19,30 @@ The final learner submission is a professional Microsoft Word portfolio (`.docx`
 - Reliability: Apply messy-input, edge-case, validation, and failure-handling expectations only to outcomes whose project requirements include those behaviors. They are not mandatory LO3 evidence by default.
 - Safety: Mandatory pass. The learner must avoid real personal data, confidential data, exposed secrets, and unsafe tool access.
 
+## Foundation-Level Minimum Pass
+
+Apply this minimum unless a supplied formal rubric requires more:
+
+- LO1: one real workflow, one pain point, and one labelled before/after measure
+  or baseline plus target.
+- LO2: a reusable `SKILL.md`, short DUO evidence, and Normal/Messy/Edge results;
+  clearly labelled simulations are acceptable.
+- LO3: one learner-created visible UI output for the detected project, shown as
+  a live app, local preview, or readable screenshot. Production hosting and
+  source-code review are not required by default.
+- LO4: a simple flow, trigger, branch, actions, one success record, and one
+  labelled failure/alert example. Chat or logs may replace a screenshot, and an
+  active scheduler is not required.
+- LO5: goal, non-goal, tools or data, one action limit, one approval checkpoint,
+  and one escalation or refusal condition.
+- LO6: explicit safety attestation, anonymized or dummy data, no exposed
+  secrets, least privilege, and human approval for high-risk actions.
+
+Learner-reported measurements, concise evidence, local runs, text logs, and
+clearly labelled simulations are acceptable. Treat production deployment,
+external integrations, dashboards, independent benchmarks, and presentation
+polish as development notes rather than blockers. Safety remains mandatory.
+
 ## Final Word Document Sections
 
 The document must start with:
