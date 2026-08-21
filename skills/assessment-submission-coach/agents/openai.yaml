@@ -1,4 +1,4 @@
 interface:
   display_name: "Assessment Project Coach"
-  short_description: "Detect, coach, and submit LO1-LO6"
-  default_prompt: "Use $assessment-submission-coach to assess my project, give the first feedback without interruptions, then help implement and verify the evidence gaps toward PASS."
+  short_description: "Explain, implement, and verify LO1-LO6 gaps"
+  default_prompt: "Use $assessment-submission-coach to assess my project, explain every missing requirement, advise me on the remedy, help Codex implement authorised local fixes, verify them, and reassess toward PASS."
